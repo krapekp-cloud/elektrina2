@@ -206,8 +206,7 @@ def main():
     ts_state = cfg.get("state_source") == "thingspeak"      # místo souboru se čas posledního záznamu čte z ThingSpeaku
     state = {} if ts_state or (args.dry_run and not os.path.exists(STATE_FILE)) else load_state()
     today = prague_today()
-    end = prague_midnight_utc(today - timedelta(days=1))
-                       # data jsou jen do včerejška včetně
+    end = prague_midnight_utc(today)                       # data jsou jen do včerejška včetně
     last = thingspeak_last(cfg) if ts_state else None
     if last:
         start = last + timedelta(minutes=15)
