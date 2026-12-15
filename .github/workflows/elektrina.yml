@@ -26,4 +26,4 @@ jobs:
           TS_WRITE_KEY: ${{ secrets.TS_WRITE_KEY }}
           TS_READ_KEY: ${{ secrets.TS_READ_KEY }}
           EGD_STATE_SOURCE: thingspeak
-        run: python3 egd_to_thingspeak.py
+        run: python3 egd_to_thingspeak.py --days 1
