@@ -1,0 +1,29 @@
+# Soubor patří do repozitáře na cestu .github/workflows/elektrina.yml
+name: Elektřina do ThingSpeaku
+
+on:
+  schedule:
+    # 15:47 UTC = 16:47 (zima) nebo 17:47 (léto) pražského času; data EG.D se aktualizují odpoledne
+    - cron: "47 15 * * *"
+  workflow_dispatch:   # tlačítko "Run workflow" pro ruční spuštění
+
+permissions:
+  contents: read
+
+jobs:
+  stahnout-a-zapsat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stáhnout data z Distribuce24 a zapsat na ThingSpeak
+        env:
+          EGD_EAN: ${{ secrets.EGD_EAN }}
+          EGD_CLIENT_ID: ${{ secrets.EGD_CLIENT_ID }}
+          EGD_CLIENT_SECRET: ${{ secrets.EGD_CLIENT_SECRET }}
+          EGD_PROFILE: ${{ vars.EGD_PROFILE }}
+          TS_CHANNEL_ID: ${{ secrets.TS_CHANNEL_ID }}
+          TS_WRITE_KEY: ${{ secrets.TS_WRITE_KEY }}
+          TS_READ_KEY: ${{ secrets.TS_READ_KEY }}
+          EGD_STATE_SOURCE: thingspeak
+        run: python3 egd_to_thingspeak.py
