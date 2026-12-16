@@ -165,8 +165,9 @@ def get_token(cfg):
 
 
 def fetch(cfg, token, start, end):
-    """Vrátí seznam (čas, kWh) pro interval [start, end), čas = začátek čtvrthodiny (UTC)."""
-    q = urllib.parse.urlencode({"ean": cfg["ean"], "profile": cfg["profile"], "from": iso(start), "to": iso(end), "pageSize": 3000})
+    """Vrátí seznam (čas, kWh) pro interval [start, end), čas = začátek čtvrthodiny (UTC).
+    Parametr "to" se posílá o sekundu dřív: API odmítá datum, které není nejpozději včerejšek (půlnoc dnešního dne už je dnes)."""
+    q = urllib.parse.urlencode({"ean": cfg["ean"], "profile": cfg["profile"], "from": iso(start), "to": iso(end - timedelta(seconds=1)), "pageSize": 3000})
     code, text = http("GET", DATA_URL + "?" + q, headers={"Authorization": "Bearer " + token})
     if code != 200:
         raise SystemExit(f"Stažení dat selhalo (HTTP {code}) pro {start:%Y-%m-%d} až {end:%Y-%m-%d}. {text[:300]}")
